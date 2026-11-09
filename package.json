@@ -1,0 +1,31 @@
+{
+  "name": "kitebird-mcp-demo",
+  "version": "1.0.0",
+  "description": "A read-only MCP server that lets Claude answer questions about a store's data, plus a production-style Claude Code setup.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Khubaib Alam",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "kitebird-mcp": "dist/src/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "seed": "node dist/src/seed.js",
+    "setup": "npm run build && npm run seed",
+    "start": "node dist/src/server.js",
+    "test": "npm run build && node --test --test-reporter=spec \"dist/test/**/*.test.js\"",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/src/server.js",
+    "call": "node scripts/call.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

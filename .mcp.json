@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kitebird": {
+      "command": "node",
+      "args": ["dist/src/server.js"],
+      "env": {
+        "KITEBIRD_ALLOW_WRITES": "0"
+      }
+    }
+  }
+}

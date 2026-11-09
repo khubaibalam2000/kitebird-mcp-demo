@@ -1,0 +1,40 @@
+{
+  "enabledMcpjsonServers": ["kitebird"],
+  "permissions": {
+    "allow": [
+      "Bash(npm run build)",
+      "Bash(npm run setup)",
+      "Bash(npm run seed)",
+      "Bash(npm test)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "mcp__kitebird__find_customers",
+      "mcp__kitebird__top_products",
+      "mcp__kitebird__sales_summary",
+      "mcp__kitebird__get_order"
+    ],
+    "ask": [
+      "mcp__kitebird__create_task",
+      "Bash(git push:*)",
+      "Bash(git commit:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)",
+      "Bash(git reset --hard:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "node .claude/hooks/guard.mjs" }
+        ]
+      }
+    ]
+  }
+}
